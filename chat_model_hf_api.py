@@ -1,19 +1,17 @@
-from langchain_huggingface import HuggingFaceEndpoint, ChatHuggingFace
+from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
 from dotenv import load_dotenv
 import os
 
 load_dotenv()
 
-llm=HuggingFaceEndpoint(
-    repo_id="HuggingFaceH4/zephyr-7b-beta", 
-    task="conversational",
-    max_new_tokens=512,
-    huggingfacehub_api_token=os.getenv("HUGGINGFACEHUB_ACCESS_TOKEN")
+llm = HuggingFaceEndpoint(
+    repo_id="Qwen/Qwen2.5-72B-Instruct",
+    task="text-generation",
+    huggingfacehub_api_token=os.getenv("HUGGINGFACEHUB_ACCESS_TOKEN")  # Add this line
 )
 
-model=ChatHuggingFace(llm=llm)
+model = ChatHuggingFace(llm=llm)
 
-
-result=model.invoke("tell in 2 lines what is langchain")
+result = model.invoke("Tell me about langchain in 2 lines")
 
 print(result.content)
